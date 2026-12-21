@@ -21,6 +21,7 @@
     "test:spot": "npm --prefix legacy/poker-spot test",
     "dev:web": "npm run dev --workspace @gto-analyzer/web --",
     "build:web": "npm run build --workspace @gto-analyzer/web",
+    "solve:river": "node --import tsx scripts/solve-river.ts",
     "test:unit": "node --import tsx --test packages/*/tests/*.test.ts infra/tests/*.test.ts scripts/tests/*.test.ts",
     "test:web": "playwright test",
     "synth:dev": "cdk synth --app \"node --import tsx infra/src/app.ts\"",
