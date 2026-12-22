@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-GG PokerのMTT履歴をハンド単位でレビューするWebアプリ。現在動いているのは学習画面（SPOT-001）とAWS dev配信コードだけ。認証・API・MTT解析・レビューは未実装。全体は[README](README.md)、手順の正本は[CONTRIBUTING.md](CONTRIBUTING.md)。
+GG PokerのMTT履歴をハンド単位でレビューするWebアプリ。現在動いているのは学習画面（SPOT-001）、AWS dev配信コード、アプリ未接続のリバーCFRソルバー（SOLVE-001）だけ。認証・API・MTT解析・レビューは未実装。全体は[README](README.md)、手順の正本は[CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 進め方
 

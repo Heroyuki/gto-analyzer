@@ -6,6 +6,7 @@
 | --- | --- | --- | --- | --- |
 | [SPOT-001](SPOT-001-visualizer.md) | 学習画面のGit・AWS移行 | 移行設計 | legacy/poker-spot、apps/web、packages/domain、infra | Implemented・ローカル検証済み／AWS実設定・受入待ち |
 | [SPOT-002](SPOT-002-git-import.md) | 既存サイトのGit取り込み | 移行設計 | legacy/poker-spot | Verified |
+| [SOLVE-001](SOLVE-001-river-cfr.md) | リバーCFRソルバー（学習用） | なし（アプリ未接続） | packages/domain、scripts | Implemented |
 | PARSE-001 | MTT解析・局面再構成 | §5–6、13 | packages/parser、packages/domain | Draft・実MTT fixture待ち |
 | AUTH-001 | 認証・アカウント分離 | §4、7、9 | apps/api、infra | 未着手 |
 | UPLOAD-001 | 固定版アップロード・取得 | §5、9 | apps/api、apps/workers | 未着手 |
