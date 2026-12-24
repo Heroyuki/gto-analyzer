@@ -31,8 +31,8 @@
   },
   "devDependencies": {
     "typescript": "~5.9.3",
-    "tsx": "^4.20.0",
+    "tsx": "^4.23.16",
     "@types/node": "^22.0.0",
-    "@playwright/test": "^1.55.0"
+    "@playwright/test": "^1.66.1"
   }
 }
