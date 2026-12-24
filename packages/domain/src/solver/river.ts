@@ -21,15 +21,31 @@ export interface RiverSolution {
 const UNIT = 1000, MIN_BET = UNIT, MAX_NODES = 10_000;
 const bb = (units: number) => `${units / UNIT}bb`;
 
+// 入力の十進表記を分数にし、0.001bb単位への切り捨てを最後の1回に限定する。
+function percentRatio(percent: number) {
+  const [mantissa, exponent = '0'] = String(percent).split('e');
+  const [whole, fraction = ''] = mantissa!.split('.');
+  const shift = Number(exponent) - fraction.length - 2;
+  return {
+    numerator: BigInt(whole! + fraction) * 10n ** BigInt(Math.max(0, shift)),
+    denominator: 10n ** BigInt(Math.max(0, -shift)),
+  };
+}
+
 export function buildRiverTree(input: RiverTreeInput): { root: GameNode; pot: number } {
   const pot = fixedUnits(input.pot, 3, 'pot'), stack = fixedUnits(input.stack, 3, 'stack');
   if (pot <= 0 || stack <= 0) throw new Error('potとstackは正の数で指定してください。');
   const { betPercents, raisePercents = [], maxRaises = 1, allIn = false } = input;
   if (![...betPercents, ...raisePercents].every(p => Number.isFinite(p) && p > 0)) throw new Error('ベットとレイズのサイズは正の%で指定してください。');
   if (!Number.isInteger(maxRaises) || maxRaises < 0 || maxRaises > 4) throw new Error('maxRaisesは0〜4の整数で指定してください。');
+  const bets = betPercents.map(percentRatio), raisesBySize = raisePercents.map(percentRatio);
   let nodes = 0;
-  const amounts = (percents: number[], base: number, from: number, minimum: number) => {
-    const targets = percents.map(percent => Math.min(stack, from + Math.max(minimum, Math.floor(base * percent / 100))));
+  const amounts = (percents: ReturnType<typeof percentRatio>[], from: number, minimum: number) => {
+    const base = BigInt(pot) + 2n * BigInt(from);
+    const targets = percents.map(({ numerator, denominator }) => {
+      const increase = base * numerator / denominator;
+      return increase >= BigInt(stack - from) ? stack : Math.min(stack, from + Math.max(minimum, Number(increase)));
+    });
     if (allIn) targets.push(stack);
     return [...new Set(targets)].sort((a, b) => a - b);
   };
@@ -46,7 +62,7 @@ export function buildRiverTree(input: RiverTreeInput): { root: GameNode; pot: nu
       add('call', () => ({ kind: 'terminal', contributions: commit(facing), winner: null }));
     }
     if (facing < stack && (open || raises < maxRaises)) {
-      const targets = open ? amounts(betPercents, pot, 0, MIN_BET) : amounts(raisePercents, pot + facing * 2, facing, lastIncrease);
+      const targets = open ? amounts(bets, 0, MIN_BET) : amounts(raisesBySize, facing, lastIncrease);
       for (const target of targets) add(`${target === stack ? 'allin' : open ? 'bet' : 'raise'} ${bb(target)}`, next => decision(next, opponent, commit(target), target - facing, open ? 0 : raises + 1));
     }
     return node;
@@ -62,13 +78,29 @@ export function createMatchups(combos: [Combo[], Combo[]], board: readonly numbe
     const index = new Map(combos[1 - p]!.map(({ cards }, i) => [comboKey(...cards), i]));
     return list.map(({ cards }) => index.get(comboKey(...cards)) ?? -1);
   });
+  // 差し引きで有効桁を失う場合だけ、重複しない相手を直接足す。
+  // 閾値は再計算の判定専用。小さい正の重みもゼロには丸めない。
+  function unblocked(player: Player, h: number, reach: Float64Array, total: number,
+    byCard: Float64Array, order?: number[], count = reach.length): number {
+    if (total === 0) return 0;
+    const [a, b] = combos[player][h]!.cards;
+    // 強さが異なる相手だけを集計する場合、同一コンボは含まれない。
+    const same = order ? -1 : sameCombo[player]![h]!;
+    const value = total - byCard[a]! - byCard[b]! + (same < 0 ? 0 : reach[same]!);
+    if (value > total * Math.sqrt(Number.EPSILON)) return value;
+    const opponents = combos[other(player)];
+    let sum = 0;
+    for (let j = 0; j < count; j++) {
+      const i = order ? order[j]! : j;
+      const cards = opponents[i]!.cards;
+      if (!cards.includes(a) && !cards.includes(b)) sum += reach[i]!;
+    }
+    return sum;
+  }
   const compatible = (player: Player, reach: Float64Array) => {
     const byCard = new Float64Array(52); let total = 0;
     combos[other(player)].forEach(({ cards: [a, b] }, i) => { const r = reach[i]!; total += r; byCard[a]! += r; byCard[b]! += r; });
-    return Float64Array.from(combos[player], ({ cards: [a, b] }, h) => {
-      const same = sameCombo[player]![h]!;
-      return Math.max(0, total - byCard[a]! - byCard[b]! + (same < 0 ? 0 : reach[same]!));
-    });
+    return Float64Array.from(combos[player], (_, h) => unblocked(player, h, reach, total, byCard));
   };
   /** ascendingなら自分より弱い相手、そうでなければ強い相手の合計。 */
   const sweep = (player: Player, reach: Float64Array, ascending: boolean) => {
@@ -82,8 +114,7 @@ export function createMatchups(combos: [Combo[], Combo[]], board: readonly numbe
         const [a, b] = combos[opponent][i]!.cards, r = reach[i]!;
         total += r; byCard[a]! += r; byCard[b]! += r;
       }
-      const [a, b] = combos[player][h]!.cards;
-      out[h] = Math.max(0, total - byCard[a]! - byCard[b]!);
+      out[h] = unblocked(player, h, reach, total, byCard, rest, next);
     }
     return out;
   };

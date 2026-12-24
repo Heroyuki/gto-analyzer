@@ -9,3 +9,7 @@ npm run test:web
 ```
 
 アカウント分離、履歴アップロードからレビュー・削除、AWS実環境受入は未実装／未検証。AWS静的配信smokeは`npm run smoke:aws`、手順は`infra/README.md`を参照。
+
+## リバーCFRソルバー
+
+`npm run test:cli` で `river.cli.ts` を実行する。CLIを別プロセスで起動し、配れる組がない場合の終了コードとエラー表示、小数%のオールイン判定とEV合計を検証する。ブラウザーは不要。`npm run check` とCIにも含まれる。
