@@ -142,3 +142,23 @@ test('SOLVE-001-AC10: 不正な入力を拒否する', () => {
   assert.throws(() => solveRiver(base, { targetPercent: NaN }), /targetPercent/);
   assert.throws(() => solveRiver(base, { algorithm: 'x' as 'cfr' }), /algorithm/);
 });
+
+test('SOLVE-001-AC10: 小数重みのカード重複と微小な有効コンボを区別する', () => {
+  const input: RiverInput = { board: 'Ks Kh 7d 7c 2s', ranges: ['AhAd', 'AhQc:0.1,AdJc:0.2'], pot: 10, stack: 10, betPercents: [100] };
+  assert.throws(() => solveRiver(input), /同時に持てる/);
+  const matches = createMatchups([parseRange('AhAd'), parseRange('AhQc,AdJc,QhQs')], parseBoard(input.board));
+  const reach = Float64Array.of(0.1, 0.2, 1e-18);
+  assert.equal(matches.compatible(0, reach)[0], 1e-18);
+  assert.equal(matches.compare(0, reach).win[0], 1e-18);
+});
+
+test('SOLVE-001-AC09: 小数%のベットとレイズで整数境界とその直下を区別する', () => {
+  const tree = buildRiverTree({ pot: 10, stack: 1.004, betPercents: [10.039999, 10.04] });
+  assert.equal(tree.root.kind, 'decision');
+  assert.deepEqual(tree.root.actions, ['check', 'bet 1.003bb', 'allin 1.004bb']);
+  const { root } = buildRiverTree({ pot: 8, stack: 2.004, betPercents: [12.5], raisePercents: [10.04] });
+  assert.equal(root.kind, 'decision');
+  const facing = root.children[1]!;
+  assert.equal(facing.kind, 'decision');
+  assert.deepEqual(facing.actions, ['fold', 'call', 'allin 2.004bb']);
+});
