@@ -37,3 +37,5 @@ npm ci
 log=$(mktemp)
 node docs/learning/river-benchmark/benchmark.mjs > "$log" && node docs/learning/river-benchmark/summary.mjs "$log"
 ```
+
+同じ条件Cでの[CFR・CFR+・DCFRの精度別比較](algorithms/README.md)も参照。
