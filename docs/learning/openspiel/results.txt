@@ -1,0 +1,47 @@
+node --import tsx scripts/solve-river.ts --board 'Ks Kh 7d 7c 2s' --oop QdQc:1 --ip KdKc:1,5h4h:1,5s4s:1 --pot 10 --stack 10 --bets 100 --max-raises 0 --target 0.01 --iterations 10000 --json # deals 3
+local 625 {'OOP': 4.999967990408445, 'IP': 5.000032009591555} 0.002515977444300006 external iterations 625
+re-evaluated 4.999967990408445 0.002515977444297925
+root 100.0 [99.9973, 0.0027]
+root/check 99.997 [50.0035, 49.9965]
+root/check/allin 10bb 49.995 [49.9959, 50.0041]
+root/allin 10bb 0.003 [66.6666, 33.3334]
+external 4.999967990408446 0.0025159774443401133
+root 100.0 [99.9973, 0.0027]
+root/check 99.997 [50.0035, 49.9965]
+root/check/allin 10bb 49.995 [49.9959, 50.0041]
+root/allin 10bb 0.003 [66.6666, 33.3334]
+max freq error pp 1.4432899320127035e-13
+node --import tsx scripts/solve-river.ts --board 'Ks 9h 8d 7c 2s' --oop JcTc:1,AhAd:1,9d9c:1,AsQs:0.5 --ip JhTh:1,AhAc:0.5,8s8c:1,AdQd:1 --pot 10 --stack 10 --bets 50,100 --max-raises 0 --target 0.01 --iterations 10000 --json # deals 14
+local 275 {'OOP': 5.658482953271691, 'IP': 4.341517046728309} 0.009738446240448865 external iterations 275
+re-evaluated 5.658482953271691 0.009738446240452059
+root 100.0 [32.1349, 67.7278, 0.1373]
+root/check 32.135 [51.3834, 48.4665, 0.1501]
+root/check/bet 5bb 15.575 [77.2926, 22.7074]
+root/check/allin 10bb 0.048 [79.3491, 20.6509]
+root/bet 5bb 67.728 [61.6961, 38.3039]
+root/allin 10bb 0.137 [68.7943, 31.2057]
+external 5.658482953271691 0.00973844624045761
+root 100.0 [32.1349, 67.7278, 0.1373]
+root/check 32.135 [51.3834, 48.4665, 0.1501]
+root/check/bet 5bb 15.575 [77.2926, 22.7074]
+root/check/allin 10bb 0.048 [79.3491, 20.6509]
+root/bet 5bb 67.728 [61.6961, 38.3039]
+root/allin 10bb 0.137 [68.7943, 31.2057]
+max freq error pp 1.3322676295501878e-13
+node --import tsx scripts/solve-river.ts --board 'Ks 9h 8d 7c 2s' --oop JcTc:1,AhAd:1,9d9c:1,AsQs:0.5 --ip JhTh:1,AhAc:0.5,8s8c:1,AdQd:1 --pot 10 --stack 25 --bets 50 --max-raises 1 --target 0.01 --iterations 10000 --json # deals 14
+local 425 {'OOP': 5.659137826787424, 'IP': 4.340862173212576} 0.009465208453825653 external iterations 425
+re-evaluated 5.659137826787423 0.00946520845382992
+root 100.0 [17.9074, 82.0926]
+root/check 17.907 [47.6743, 52.3257]
+root/check/bet 5bb 9.37 [94.5216, 3.0858, 2.3925]
+root/check/bet 5bb/allin 25bb 0.224 [24.9978, 75.0022]
+root/bet 5bb 82.093 [60.8264, 9.8887, 29.2849]
+root/bet 5bb/allin 25bb 24.041 [61.9961, 38.0039]
+external 5.659137826787422 0.009465208453830476
+root 100.0 [17.9074, 82.0926]
+root/check 17.907 [47.6743, 52.3257]
+root/check/bet 5bb 9.37 [94.5216, 3.0858, 2.3925]
+root/check/bet 5bb/allin 25bb 0.224 [24.9978, 75.0022]
+root/bet 5bb 82.093 [60.8264, 9.8887, 29.2849]
+root/bet 5bb/allin 25bb 24.041 [61.9961, 38.0039]
+max freq error pp 2.9976021664879227e-13
